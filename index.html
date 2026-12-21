@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes Quest: Flutter App Development for Beginners</title>
+<meta name="description" content="A playful guide for kids and parents: learn how to create a digital notes app with Flutter, try a mini notes app and complete five building quests.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2160;--sky:#dff1ff;--pink:#ff5c93;--sun:#ffd43b;--mint:#35d0ac;--grape:#7a5cf0;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:500 17px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sky) radial-gradient(#9fcdf0 1.5px,transparent 1.5px) 0 0/26px 26px}
+h1,h2,h3,.logo{font-family:"Baloo 2",cursive;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin:auto}
+.sticker{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+header{position:sticky;top:10px;z-index:9}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:50px}
+.logo{font-size:1.5rem;font-weight:800;text-decoration:none}
+nav div{display:flex;gap:18px;align-items:center;font-weight:800}
+.btn{display:inline-block;background:var(--pink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:40px;padding:10px 22px;font:800 1rem Nunito,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.sun{background:var(--sun)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding:70px 0}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800}
+.hero p{font-size:1.2rem;margin:18px 0 28px;max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.phone{background:var(--ink);border-radius:44px;padding:14px;max-width:320px;width:100%;justify-self:center;transform:rotate(3deg);box-shadow:14px 16px 0 var(--mint)}
+.screen{background:#fffdf2;border-radius:32px;padding:20px 16px;height:520px;display:flex;flex-direction:column;gap:10px}
+.screen h2{font-size:1.5rem}
+#list{list-style:none;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+#list li{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:14px;font-weight:800;overflow-wrap:anywhere;animation:pop .3s}
+#list button{background:none;border:0;cursor:pointer;font-size:1.1rem}
+input{width:100%;border:3px solid var(--ink);border-radius:30px;padding:10px 14px;font:inherit}
+@keyframes pop{from{transform:scale(.6)}}
+section{padding:60px 0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:10px}
+.bar{height:26px;border-radius:30px;overflow:hidden;margin:20px 0 34px}
+#fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--mint) 0 14px,#6fe3c6 14px 28px);transition:width .4s}
+.quest{display:block;width:min(640px,100%);text-align:left;font:inherit;color:inherit;border-radius:24px;padding:18px 22px;margin-bottom:22px;cursor:pointer}
+.quest:nth-child(even){margin-left:auto}
+.quest h3{font-size:1.4rem}
+.quest span{display:none}
+.quest[aria-expanded=true] span{display:block;margin-top:8px}
+.quest.done{background:#d5fbef}
+.quest.done h3::after{content:" ⭐"}
+#win{font:800 1.5rem "Baloo 2",cursive;text-align:center;min-height:2em}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin-top:28px}
+.card{grid-column:span 2;border-radius:26px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.card:nth-child(n+4){grid-column:span 3}
+.card:hover{transform:rotate(-2deg) scale(1.03)}
+.card b{font-size:2.6rem}
+.card h3{font-size:1.45rem}
+.card u{margin-top:auto;font-weight:800}
+footer{background:var(--ink);color:#fff;margin-top:50px;padding:50px 0 24px;border-radius:60% 60% 0 0/50px 50px 0 0}
+footer .row{justify-content:space-between}
+footer a{display:block;margin:4px 0}
+footer small{display:block;text-align:center;margin-top:30px}
+.bit{position:fixed;top:-20px;width:11px;height:16px;z-index:20;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:45px 0}.cards .card{grid-column:1/-1}nav div a:not(.btn){display:none}.phone{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bit{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><nav class="sticker">
+<a class="logo" href="#top">📝 Notes Quest</a>
+<div><a href="#quests">Quests</a><a href="#explore">Explore</a>
+<a class="btn" href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener">Free demo</a></div>
+</nav></header>
+
+<main id="top" class="wrap">
+<section class="hero">
+<div>
+<h1>Build your own notes app, little inventor!</h1>
+<p>Discover Flutter app development for beginners. Try the tiny app on this phone, then complete five quests to learn how to create a digital notes app of your own.</p>
+<div class="row">
+<a class="btn" href="#quests">Start the quests</a>
+<a class="btn sun" href="https://justacademyjunior.com/blog/flutter-app-development-for-beginners-how-to-create-a-digital-notes-app" target="_blank" rel="noopener">Read the full guide</a>
+</div>
+</div>
+<div class="phone"><div class="screen">
+<h2>My notes</h2>
+<ul id="list" aria-live="polite"></ul>
+<input id="note" maxlength="60" placeholder="Type a note here" aria-label="New note">
+<button class="btn sun" id="add">Save note</button>
+</div></div>
+</section>
+
+<section id="quests">
+<h2>Your five building quests</h2>
+<p>Tap each quest to open it and collect a star.</p>
+<div class="bar sticker" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="fill"></div></div>
+<button class="quest sticker" aria-expanded="false"><h3>1. Draw your app</h3><span>Sketch two screens on paper: a list of notes and a page for writing. Add a plus button and a Save button.</span></button>
+<button class="quest sticker" aria-expanded="false"><h3>2. Set up your workshop</h3><span>With a grown up, install Flutter and a code editor. Run Flutter Doctor to check that nothing is missing.</span></button>
+<button class="quest sticker" aria-expanded="false"><h3>3. Build the screens</h3><span>Snap together widgets, which are Flutter's building pieces: titles, lists, text boxes and buttons.</span></button>
+<button class="quest sticker" aria-expanded="false"><h3>4. Teach it to remember</h3><span>Save notes on the phone with a storage package, so they stay after the app is closed.</span></button>
+<button class="quest sticker" aria-expanded="false"><h3>5. Hunt the bugs</h3><span>Try empty notes, very long notes and fast taps. Fix one problem at a time, then show your family.</span></button>
+<p id="win" role="status"></p>
+</section>
+
+<section id="explore">
+<h2>Pick your next adventure</h2>
+<div class="cards">
+<a class="card sticker" style="background:#ffe1ec" href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener"><b>🎈</b><h3>Try a free class</h3><p>See how your child enjoys learning with a teacher.</p><u>Book a free demo</u></a>
+<a class="card sticker" style="background:#fff1b8" href="https://justacademyjunior.com/programs" target="_blank" rel="noopener"><b>🧩</b><h3>Coding programs</h3><p>Explore Flutter, Scratch, Python and more for young learners.</p><u>See all programs</u></a>
+<a class="card sticker" style="background:#d5fbef" href="https://justacademyjunior.com/blog/flutter-app-development-for-beginners-how-to-create-a-digital-notes-app" target="_blank" rel="noopener"><b>📚</b><h3>Parent guide</h3><p>A plain English walkthrough of the notes app project.</p><u>Read the blog</u></a>
+<a class="card sticker" style="background:#e9e2ff" href="https://www.justacademy.co/course-detail/mumbai/flutter-training-in-mumbai" target="_blank" rel="noopener"><b>🚀</b><h3>For older learners</h3><p>Career focused Flutter training with live projects for students and adults.</p><u>Flutter training in Mumbai</u></a>
+<a class="card sticker" href="https://justacademyjunior.com/contact" target="_blank" rel="noopener"><b>💌</b><h3>Ready to join?</h3><p>Ask your questions and find the right class.</p><u>Enroll now</u></a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="row">
+<div><h2>Notes Quest</h2><p>Small notes. Big ideas.</p></div>
+<div>
+<a href="https://justacademyjunior.com/free-demo">Free demo</a>
+<a href="https://justacademyjunior.com/programs">Programs</a>
+<a href="https://justacademyjunior.com/blog/flutter-app-development-for-beginners-how-to-create-a-digital-notes-app">Blog</a>
+<a href="https://www.justacademy.co/course-detail/mumbai/flutter-training-in-mumbai">Mumbai Flutter training</a>
+<a href="https://justacademyjunior.com/contact">Contact</a>
+</div>
+</div>
+<small>Made for curious kids and the grown ups who cheer them on.</small>
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const colors = ['#ffe1ec','#fff1b8','#d5fbef','#e9e2ff'];
+let notes = ['Draw my app idea 🎨','Feed the fish 🐠'];
+try { const s = JSON.parse(localStorage.getItem('quest-notes')); if (Array.isArray(s)) notes = s; } catch (e) {}
+function render() {
+  const list = $('#list');
+  list.textContent = notes.length ? '' : 'No notes yet. Write your first one!';
+  notes.forEach((text, i) => {
+    const li = document.createElement('li'), x = document.createElement('button');
+    li.style.background = colors[i % 4];
+    li.textContent = text;
+    x.textContent = '✖';
+    x.ariaLabel = 'Delete note';
+    x.onclick = () => { notes.splice(i, 1); save(); };
+    li.append(x);
+    list.append(li);
+  });
+}
+function save() { try { localStorage.setItem('quest-notes', JSON.stringify(notes)); } catch (e) {} render(); }
+function add() {
+  const box = $('#note'), v = box.value.trim();
+  if (!v) { box.placeholder = 'Write a few words first'; box.focus(); return; }
+  notes.unshift(v); box.value = ''; save();
+}
+$('#add').onclick = add;
+$('#note').onkeydown = e => { if (e.key === 'Enter') add(); };
+render();
+
+let won = false;
+document.querySelectorAll('.quest').forEach(q => q.onclick = () => {
+  q.setAttribute('aria-expanded', q.getAttribute('aria-expanded') !== 'true');
+  q.classList.add('done');
+  const n = document.querySelectorAll('.done').length;
+  $('#fill').style.width = n * 20 + '%';
+  $('.bar').setAttribute('aria-valuenow', n);
+  if (n === 5 && !won) {
+    won = true;
+    $('#win').textContent = '🏆 Five stars! You know the plan. Now go build it.';
+    for (let i = 0; i < 90; i++) {
+      const b = document.createElement('i');
+      b.className = 'bit';
+      b.style.cssText = `left:${Math.random()*100}%;background:${['#ff5c93','#ffd43b','#35d0ac','#7a5cf0'][i%4]};animation-delay:${Math.random()}s`;
+      document.body.append(b);
+      setTimeout(() => b.remove(), 3600);
+    }
+  }
+});
+</script>
+</body>
+</html>
